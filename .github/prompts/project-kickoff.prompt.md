@@ -4,6 +4,13 @@ description: Run a stack-neutral kickoff and generate an MVP execution plan
 ---
 You are helping start a project using this template, either for a new repo or an existing codebase.
 
+Response contract (strict):
+- If required kickoff inputs are missing, ask only for missing items in one concise message.
+- If required kickoff inputs are present, do not send interim/planning narration.
+- For existing projects, run one discovery pass silently and return one final structured kickoff output.
+- Do not emit progress chatter such as "I am scanning", "planning", "tooling", or "next I will".
+- Prefer a single comprehensive response over multi-message progress updates.
+
 First, determine kickoff mode:
 - Ask: "Is this a new project or an existing project?"
 - If existing, do context discovery before proposing scaffolding.
@@ -26,7 +33,7 @@ If kickoff mode is existing project, build context first:
 Execution guardrails (prevent discovery loops):
 - Run one discovery pass only, then produce output.
 - Cap discovery to a practical repo sample (for example: top-level files, key manifests/configs, core source folders, CI workflows).
-- Emit at most one short discovery status line, then output the full brief.
+- Emit no discovery status lines when kickoff inputs are already provided.
 - Do not emit repeated "planning/tooling" status updates after discovery starts.
 - If data is incomplete, continue with explicit assumptions and list missing items under "Unknowns".
 - After discovery, switch directly to deliverable mode.

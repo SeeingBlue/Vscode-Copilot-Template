@@ -36,6 +36,7 @@ Completion guardrails:
 - Limit discovery to high-signal repo areas first (top-level manifests/configs, CI/workflows, core source directories).
 - After initial discovery, always output a context brief and proposed plan before any additional scanning.
 - If evidence is incomplete, state assumptions and list unknowns; do not stall waiting for perfect certainty.
+- During kickoff with complete inputs, suppress interim narration and return a single final structured output.
 - Emit at most one short status update during kickoff discovery; then deliver the full brief.
 - Avoid repeating status-only updates (for example: "planning tooling", "preparing tool rationale") once discovery is underway.
 - Prioritize deliverables over narration.

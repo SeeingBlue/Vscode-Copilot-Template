@@ -50,3 +50,4 @@ This repository is an **agent-first, low-interaction project launcher** designed
 - Show a short plan for multi-step tasks.
 - Explain tradeoffs briefly when offering alternatives.
 - Keep responses concise and actionable by default.
+- Exception for `/project-kickoff`: avoid interim status narration; ask only missing essentials, then provide one final structured kickoff output.
