@@ -196,3 +196,29 @@ Use this file to capture major project decisions so future contributors and AI a
   - Phase-1: Provide GitHub MCP server config in `.github/mcp/`.
   - Phase-2: Enable orchestrator API calls for issue creation, PR management.
   - Phase-3 (future): Add GitHub Actions workflow templates for CI/CD automation.
+
+---
+
+## [DEC-007] Kickoff supports both new and existing projects
+- Date: 2026-02-22
+- Status: accepted
+- Owner: @flank
+- Context:
+  - The template may be used to launch greenfield projects or adopted into existing codebases.
+  - Existing projects require context discovery before planning/scaffolding to avoid risky or redundant changes.
+- Decision:
+  - Require kickoff mode selection at session start: `new project` vs `existing project adoption`.
+  - For existing projects, run a context discovery phase first (stack, commands, architecture, quality baseline, risk hotspots).
+  - Do not scaffold or broad-refactor existing projects before a reviewed context brief.
+- Rationale:
+  - Prevents context-blind changes in mature codebases.
+  - Preserves low-interaction UX while improving precision and safety for existing repos.
+- Consequences:
+  - Benefits: better planning quality, lower regression risk, improved adoption in real-world repos.
+  - Tradeoffs / risks: adds a short discovery step before implementation.
+- Alternatives considered:
+  - Keep kickoff greenfield-only.
+  - Treat existing projects the same as blank templates.
+- Validation:
+  - Existing project kickoff outputs an "Existing Project Context Brief" before implementation tasks.
+  - Initial plan references discovered commands, architecture boundaries, and risks.

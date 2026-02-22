@@ -29,9 +29,9 @@ Use it as a launchpad for new projects: AI agents (via Copilot) handle planning,
 
 1. Open Copilot Chat in your repo.
 2. Select the `project-orchestrator` custom agent (the central coordinator).
-3. Run `/project-kickoff` and confirm stack/scope (agent-guided).
-4. Review the proposal; orchestrator handles scaffolding, planning, and task delegation.
-5. Approve key decisions (stack lock, scope freeze, security review); agent executes the rest.
+3. Run `/project-kickoff` and confirm mode: new project or existing project adoption.
+4. If existing project, review the generated context brief first; if new project, review stack/scope proposal.
+5. Approve key decisions (mode, stack/direction, scope, security review); orchestrator executes the rest.
 
 All specialist work (implementation, testing, docs, security) is handled via orchestrator delegation. Minimal user interaction required.
 

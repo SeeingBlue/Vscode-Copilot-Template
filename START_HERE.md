@@ -10,10 +10,19 @@ Use this agent-guided flow to start a new project with minimal manual work. Focu
 - Push this template into your GitHub repo as the initial commit.
 - Agents will use GitHub for tracking progress, creating issues, opening PRs, and triggering workflows.
 
+**Existing project adoption (supported):**
+- If you are introducing this template into an existing repo, do not scaffold first.
+- Start with a context discovery pass to map current stack, commands, architecture, and quality baseline.
+- Ask orchestrator for an "Existing Project Context Brief" before planning implementation.
+
 ## Phase 1: Decide direction (no coding yet)
 
 **User focus:** Decide the project goal and constraints.  
 **Agent role:** `project-orchestrator` guides discovery and proposes options based on your answers.
+
+First confirm project mode:
+- New project
+- Existing project adoption
 
 Define:
 

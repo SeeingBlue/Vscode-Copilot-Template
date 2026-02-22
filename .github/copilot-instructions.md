@@ -9,6 +9,11 @@ This repository is an **agent-first, low-interaction project launcher** designed
 # First-session behavior
 
 - Assume the stack may be undecided unless the user states otherwise.
+- First determine project mode: new project vs existing project adoption.
+- For existing projects, perform context discovery before proposing scaffolding:
+	- detect stack/tooling and commands
+	- summarize architecture and boundaries
+	- identify quality baseline and immediate risks
 - Before scaffolding a new project, gather missing context: goals, users, constraints, and MVP scope.
 - If stack is undecided, propose 2-3 options with tradeoffs and recommend one default.
 - Do not perform broad scaffolding until a stack or direction is confirmed.
