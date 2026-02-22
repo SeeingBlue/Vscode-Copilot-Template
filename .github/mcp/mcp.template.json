@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "example-server": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "your-mcp-server-package"
+      ],
+      "env": {
+        "API_TOKEN": "${{ secrets.COPILOT_MCP_API_TOKEN }}"
+      },
+      "tools": [
+        "read_context",
+        "list_items",
+        "create_item"
+      ]
+    }
+  },
+  "toolsets": {
+    "orchestrator-default": {
+      "description": "Minimal MCP tools exposed to project-orchestrator",
+      "tools": [
+        "example-server/read_context",
+        "example-server/list_items"
+      ]
+    },
+    "specialist-extended": {
+      "description": "Extended MCP tools for approved specialist workflows",
+      "tools": [
+        "example-server/read_context",
+        "example-server/list_items",
+        "example-server/create_item"
+      ]
+    }
+  }
+}

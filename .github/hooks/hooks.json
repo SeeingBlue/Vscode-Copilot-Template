@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "name": "session-start-note",
+        "command": {
+          "powershell": "Write-Output 'Hook: session started'; if (Test-Path '.github/copilot-instructions.md') { Write-Output 'Found .github/copilot-instructions.md' } else { Write-Output 'No .github/copilot-instructions.md found' }",
+          "bash": "echo 'Hook: session started'; if [ -f .github/copilot-instructions.md ]; then echo 'Found .github/copilot-instructions.md'; else echo 'No .github/copilot-instructions.md found'; fi"
+        }
+      }
+    ],
+    "sessionEnd": [
+      {
+        "name": "session-end-note",
+        "command": {
+          "powershell": "Write-Output 'Hook: session ended'",
+          "bash": "echo 'Hook: session ended'"
+        }
+      }
+    ]
+  }
+}

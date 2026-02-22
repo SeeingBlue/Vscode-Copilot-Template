@@ -1,0 +1,111 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "type": "builtin",
+      "capabilities": ["read", "write", "delete"],
+      "paths": [
+        ".github/agents/",
+        ".github/workflows/",
+        "src/",
+        "tests/",
+        "docs/"
+      ]
+    },
+    "git": {
+      "type": "builtin",
+      "capabilities": ["commit", "branch", "push-to-branch"],
+      "branches": ["development", "feature/*"],
+      "auto-push": false
+    },
+    "github": {
+      "type": "builtin",
+      "capabilities": ["api", "webhook"],
+      "operations": [
+        "create_issue",
+        "create_pull_request",
+        "comment_on_issue",
+        "read_workflows",
+        "trigger_workflow",
+        "manage_project_board",
+        "update_deployment_status"
+      ],
+      "auth": "github_token"
+    },
+    "example-server": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "your-mcp-server-package"
+      ],
+      "env": {
+        "API_TOKEN": "${{ secrets.COPILOT_MCP_API_TOKEN }}"
+      },
+      "tools": [
+        "read_context",
+        "list_items",
+        "create_item",
+        "update_item"
+      ]
+    }
+  },
+  "toolsets": {
+    "orchestrator-github-automation": {
+      "description": "Full GitHub API integration for orchestrator; enables issue tracking, PR management, and workflow automation",
+      "agents": ["project-orchestrator"],
+      "tools": [
+        "github/create_issue",
+        "github/create_pull_request",
+        "github/comment_on_issue",
+        "github/read_workflows",
+        "github/trigger_workflow",
+        "filesystem/write",
+        "git/commit",
+        "git/branch"
+      ]
+    },
+    "orchestrator-agent-creation": {
+      "description": "Phase-2 toolset for orchestrator autonomous agent creation; includes file-write and git-commit",
+      "agents": ["project-orchestrator"],
+      "tools": [
+        "filesystem/write",
+        "git/commit",
+        "git/branch",
+        "github/create_issue",
+        "example-server/read_context",
+        "example-server/list_items"
+      ]
+    },
+    "specialist-github-workflows": {
+      "description": "GitHub and file-write access for specialist agents (implementation, testing, docs, security)",
+      "agents": ["implementation-planner", "testing-specialist", "docs-specialist", "security-specialist"],
+      "tools": [
+        "github/create_pull_request",
+        "github/comment_on_issue",
+        "github/read_workflows",
+        "filesystem/write",
+        "git/commit",
+        "example-server/read_context",
+        "example-server/list_items",
+        "example-server/create_item"
+      ]
+    },
+    "orchestrator-safe-write": {
+      "description": "Phase-2 toolset after read-only validation; limited write operations for orchestrated workflows",
+      "tools": [
+        "example-server/read_context",
+        "example-server/list_items",
+        "example-server/create_item"
+      ]
+    },
+    "specialist-approved-write": {
+      "description": "Expanded write operations for approved specialist tasks",
+      "tools": [
+        "example-server/read_context",
+        "example-server/list_items",
+        "example-server/create_item",
+        "example-server/update_item"
+      ]
+    }
+  }
+}

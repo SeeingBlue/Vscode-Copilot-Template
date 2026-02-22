@@ -1,0 +1,39 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect project files
+        run: |
+          echo "Scanning repository for common package/build manifests..."
+          ls -la
+
+          [ -f package.json ] && echo "Found: package.json"
+          [ -f requirements.txt ] && echo "Found: requirements.txt"
+          [ -f pyproject.toml ] && echo "Found: pyproject.toml"
+          [ -f go.mod ] && echo "Found: go.mod"
+          [ -f Cargo.toml ] && echo "Found: Cargo.toml"
+          [ -f pom.xml ] && echo "Found: pom.xml"
+          [ -f build.gradle ] && echo "Found: build.gradle"
+
+      - name: Bootstrap note
+        run: |
+          echo "This is a stack-agnostic starter setup workflow."
+          echo "Customize with language-specific install/build/test steps once the stack is chosen."

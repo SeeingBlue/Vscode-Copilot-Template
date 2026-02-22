@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "example-server": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "your-mcp-server-package"
+      ],
+      "env": {
+        "API_TOKEN": "${{ secrets.COPILOT_MCP_API_TOKEN }}"
+      },
+      "tools": [
+        "read_context",
+        "list_items"
+      ]
+    }
+  },
+  "toolsets": {
+    "orchestrator-read-only": {
+      "description": "Safe default toolset for project-orchestrator during initial MCP rollout",
+      "tools": [
+        "example-server/read_context",
+        "example-server/list_items"
+      ]
+    }
+  }
+}
