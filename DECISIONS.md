@@ -222,3 +222,34 @@ Use this file to capture major project decisions so future contributors and AI a
 - Validation:
   - Existing project kickoff outputs an "Existing Project Context Brief" before implementation tasks.
   - Initial plan references discovered commands, architecture boundaries, and risks.
+
+---
+
+## [DEC-008] Kickoff discovery must terminate with deliverables
+- Date: 2026-02-22
+- Status: accepted
+- Owner: @flank
+- Context:
+  - Existing-project kickoff can drift into repeated "planning/tooling" narration without producing output.
+  - Users need a predictable context brief and action plan quickly.
+- Decision:
+  - Enforce a single-pass discovery model for kickoff context gathering.
+  - Require mandatory deliverable output immediately after discovery.
+  - If evidence is incomplete, continue with explicit assumptions and an "Unknowns" section rather than extending discovery loops.
+- Rationale:
+  - Prevents analysis paralysis and improves user trust in agent progress.
+  - Preserves low-interaction behavior while maintaining safe, context-aware recommendations.
+- Consequences:
+  - Benefits: faster time-to-plan, clearer handoff, reduced chat noise.
+  - Tradeoffs / risks: some deep edge cases may be deferred to follow-up discovery tasks.
+- Alternatives considered:
+  - Allow unrestricted iterative discovery.
+  - Require complete certainty before producing kickoff output.
+- Validation:
+  - Kickoff produces required sections after one discovery pass:
+    - mode confirmation
+    - existing project context brief (when applicable)
+    - MVP scope
+    - first 5 tasks
+    - unknowns and assumptions
+    - next approval required

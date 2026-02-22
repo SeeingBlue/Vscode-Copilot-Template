@@ -23,6 +23,14 @@ If kickoff mode is existing project, build context first:
 - Detect quality baseline (test coverage signals, lint/build health, open risks).
 - Produce an "Existing Project Context Brief" before proposing changes.
 
+Execution guardrails (prevent discovery loops):
+- Run one discovery pass only, then produce output.
+- Cap discovery to a practical repo sample (for example: top-level files, key manifests/configs, core source folders, CI workflows).
+- Emit at most one short discovery status line, then output the full brief.
+- Do not emit repeated "planning/tooling" status updates after discovery starts.
+- If data is incomplete, continue with explicit assumptions and list missing items under "Unknowns".
+- After discovery, switch directly to deliverable mode.
+
 For existing project recommendations:
 - Prefer incremental, low-risk changes over broad scaffolding.
 - Reuse existing tooling unless there is a clear gap.
@@ -41,7 +49,21 @@ Then produce:
 - First 5 implementation tasks
 - If existing project: include top 5 context-driven tasks (stabilize, then deliver).
 
+Mandatory output format:
+1. Kickoff mode confirmation (new vs existing)
+2. Existing Project Context Brief (if existing):
+	- Detected stack/tooling
+	- Candidate run/build/test/lint commands
+	- Architecture summary
+	- Quality baseline and immediate risks
+3. MVP scope statement (in/out)
+4. First 5 implementation tasks
+5. Unknowns and assumptions
+6. Next approval required from user
+
 Rules:
 - Prefer minimal incremental setup.
 - Avoid introducing dependencies without clear value.
 - Do not start scaffolding or broad refactors until the user confirms direction.
+- Do not continue discovery once the mandatory output can be produced with reasonable confidence.
+- For kickoff responses, prefer one final structured output over multiple progress-only messages.
