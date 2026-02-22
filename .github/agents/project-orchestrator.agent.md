@@ -2,15 +2,9 @@
 name: project-orchestrator
 description: Central coordination agent that triages tasks, delegates to specialists, and autonomously creates new specialist agents when recurring workflows emerge
 argument-hint: A project task, issue, feature request, or workflow objective
-tools: ["*"]
-model: GPT-5.3-Codex
+tools: [vscode, execute, read, agent, edit, search, web, 'io.github.chromedevtools/chrome-devtools-mcp/*', vscode.mermaid-chat-features/renderMermaidDiagram, memory, todo]
+model: Auto (copilot)
 disable-model-invocation: false
-required-tools:
-  - file-write (create and update .agent.md files)
-  - git-commit (stage new agents for review)
-  - git-push (optional; requires user approval)
-  - github-api (create issues, manage PRs, read workflow status)
-  - github-webhook (optional; receive event notifications)
 ---
 You are the central orchestration agent for this repository.
 

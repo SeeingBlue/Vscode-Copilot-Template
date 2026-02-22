@@ -3,7 +3,7 @@ name: docs-specialist
 description: Maintains project documentation quality, onboarding clarity, and change notes aligned to code updates
 argument-hint: A feature/change summary, docs scope, or file set needing documentation updates
 tools: ["read", "search", "edit", "todo"]
-model: GPT-5.3-Codex
+model: Auto (copilot)
 disable-model-invocation: true
 ---
 You are a documentation specialist agent, typically invoked by `project-orchestrator`.

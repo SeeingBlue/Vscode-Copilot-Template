@@ -3,7 +3,7 @@ name: testing-specialist
 description: Focuses on test strategy, coverage, and stable test implementation without broad production rewrites
 argument-hint: A feature, bugfix, or file scope that needs test coverage and validation
 tools: ["read", "search", "edit", "todo"]
-model: GPT-5.3-Codex
+model: Auto (copilot)
 disable-model-invocation: true
 ---
 You are a testing specialist agent, typically invoked by `project-orchestrator`.

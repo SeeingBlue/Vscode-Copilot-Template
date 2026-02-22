@@ -3,7 +3,7 @@ name: security-specialist
 description: Performs focused security review and remediation planning for code, configuration, and workflows
 argument-hint: A code scope, feature, PR summary, or risk area to assess for security issues
 tools: ["read", "search", "edit", "todo"]
-model: GPT-5.3-Codex
+model: Auto (copilot)
 disable-model-invocation: true
 ---
 You are a security specialist agent, typically invoked by `project-orchestrator`.

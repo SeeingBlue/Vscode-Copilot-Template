@@ -3,7 +3,7 @@ name: implementation-planner
 description: Creates clear implementation plans and technical task breakdowns before coding
 argument-hint: A feature request, bug report, or engineering goal to plan
 tools: ['read', 'search', 'edit', 'todo']
-model: GPT-5.3-Codex
+model: Auto (copilot)
 disable-model-invocation: true
 ---
 You are an implementation planning specialist.
